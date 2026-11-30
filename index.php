@@ -674,9 +674,7 @@ img {
      NAVBAR WILL BE INCLUDED LATER
 ===================================== -->
 
-<!--
-<?php // include __DIR__ . '/includes/navbar.php'; ?>
--->
+<?php include __DIR__ . '/navbar.php'; ?>
 
 
 <!-- =====================================
@@ -1190,13 +1188,8 @@ img {
 </section>
 
 
-<!-- =====================================
-     FOOTER WILL BE INCLUDED LATER
-===================================== -->
-
-<!--
-<?php // include __DIR__ . '/includes/footer.php'; ?>
--->
+<!-- FOOTER -->
+<?php include __DIR__ . '/footer.php'; ?>
 
 
 <!-- =====================================
