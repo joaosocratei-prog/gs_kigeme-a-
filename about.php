@@ -298,7 +298,7 @@ $metaDescription = 'Learn about GS KIGEME -A-, its background, mission, vision a
     <section class="about-hero">
         <div class="container">
             <div class="hero-content">
-                <span class="hero-label">GS KIGEME -A- · Indatwa n'Inkesha</span>
+                <span class="hero-label">GS KIGEME -A- ·</span>
                 <h1>About our<br><span style="color: var(--gold);">school</span></h1>
                 <p>Discover our school, our purpose and the values that guide our commitment to education and the development of responsible citizens.</p>
                 <div class="d-flex flex-wrap gap-3 mt-4">
