@@ -10,17 +10,17 @@ $schoolLocation = "Kigeme Cell, Gasaka Sector, Nyamagabe District, Rwanda";
 
 $slides = [
     [
-        "image" => "images/OVERVIEW.jpg",
+        'image' => 'images/activities/environment.jpg',
         "title" => "WELCOME TO GS KIGEME A",
         "description" => "Learning Today, Leading Tomorrow."
     ],
     [
-        "image" => "images/school1.jpg",
+        "image" => "images/activities/science.jpg",
         "title" => "EDUCATION FOR EXCELLENCE",
         "description" => "Building knowledge, discipline and responsibility."
     ],
     [
-        "image" => "images/school2.jpg",
+        "image" => "images/activities/spiritual.jpg",
         "title" => "OUR SCHOOL, OUR PRIDE",
         "description" => "Growing together towards a brighter future."
     ]
