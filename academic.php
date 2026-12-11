@@ -258,6 +258,7 @@ $metaDescription = 'Explore the academic environment and learning approach at GS
 <main>
     <!-- Hero -->
     <section class="academic-hero">
+        
         <div class="container">
             <div class="hero-content">
                 <span class="hero-label">GS KIGEME -A- · Academic life</span>
