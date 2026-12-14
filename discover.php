@@ -1,7 +1,4 @@
-
 <?php
-include 'navbar.php';
-
 /*
 |--------------------------------------------------------------------------
 | GS KIGEME-A DISCOVER PAGE
@@ -10,6 +7,12 @@ include 'navbar.php';
 | Replace sample descriptions with verified school information.
 |--------------------------------------------------------------------------
 */
+
+$slides = [
+    ['image' => 'images/activities/culture.jpg'],
+    ['image' => 'images/activities/debate.jpg'],
+    ['image' => 'images/activities/environment.jpg'],
+];
 
 $schoolHighlights = [
     [
@@ -62,21 +65,18 @@ $learningAreas = [
 ];
 
 function discoverEscape($value) {
-    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
+
+include __DIR__ . '/navbar.php';
 ?>
 
 <!-- BOOTSTRAP 5 -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
 <!-- BOOTSTRAP ICONS -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
 <style>
-/* =========================================
-   GS KIGEME-A DISCOVER PAGE
-========================================= */
-
 :root {
     --discover-primary: #104B32;
     --discover-green: #176B46;
@@ -94,21 +94,52 @@ function discoverEscape($value) {
     overflow: hidden;
 }
 
-/* HERO SECTION */
-
+/* HERO SLIDESHOW — layered like the homepage */
 .discover-hero {
     min-height: 570px;
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     align-items: center;
     padding: 100px 20px;
-    background:
-        linear-gradient(110deg,
-            rgba(9,43,29,.94),
-            rgba(16,75,50,.78),
-            rgba(23,107,70,.55)),
-        url('images/school.jpg') center/cover no-repeat;
     color: white;
+    background: var(--discover-primary);
+}
+
+.discover-hero .hero-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.discover-hero .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.04);
+    transition: opacity 1.2s ease-in-out, transform 6s ease;
+}
+
+.discover-hero .hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.discover-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(110deg,
+        rgba(9,43,29,.88),
+        rgba(16,75,50,.75),
+        rgba(23,107,70,.60));
+    pointer-events: none;
 }
 
 .discover-hero::after {
@@ -116,6 +147,7 @@ function discoverEscape($value) {
     position: absolute;
     left: 0;
     bottom: 0;
+    z-index: 3;
     width: 100%;
     height: 7px;
     background: var(--discover-gold);
@@ -148,23 +180,17 @@ function discoverEscape($value) {
     margin-bottom: 23px;
 }
 
-.discover-hero h1 span {
-    color: var(--discover-gold);
-}
+.discover-hero h1 span { color: var(--discover-gold); }
 
 .discover-hero p {
     max-width: 680px;
-    color: rgba(255,255,255,.88);
+    color: rgba(255,255,255,.9);
     font-size: 17px;
     line-height: 1.9;
     margin-bottom: 30px;
 }
 
-.discover-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 13px;
-}
+.discover-buttons { display: flex; flex-wrap: wrap; gap: 13px; }
 
 .discover-btn-primary,
 .discover-btn-outline {
@@ -202,10 +228,7 @@ function discoverEscape($value) {
 }
 
 /* INTRODUCTION */
-
-.discover-intro {
-    padding: 95px 0;
-}
+.discover-intro { padding: 95px 0; }
 
 .discover-intro-image {
     position: relative;
@@ -259,11 +282,7 @@ function discoverEscape($value) {
     margin-bottom: 17px;
 }
 
-.discover-checks {
-    list-style: none;
-    padding: 0;
-    margin: 25px 0;
-}
+.discover-checks { list-style: none; padding: 0; margin: 25px 0; }
 
 .discover-checks li {
     display: flex;
@@ -275,17 +294,10 @@ function discoverEscape($value) {
     font-size: 14px;
 }
 
-.discover-checks i {
-    color: var(--discover-emerald);
-    font-size: 18px;
-}
+.discover-checks i { color: var(--discover-emerald); font-size: 18px; }
 
 /* HIGHLIGHTS */
-
-.discover-highlights {
-    padding: 85px 0;
-    background: white;
-}
+.discover-highlights { padding: 85px 0; background: white; }
 
 .discover-section-heading {
     max-width: 720px;
@@ -300,10 +312,7 @@ function discoverEscape($value) {
     margin: 12px 0;
 }
 
-.discover-section-heading p {
-    color: var(--discover-text);
-    line-height: 1.85;
-}
+.discover-section-heading p { color: var(--discover-text); line-height: 1.85; }
 
 .discover-highlight-card {
     height: 100%;
@@ -347,10 +356,7 @@ function discoverEscape($value) {
 }
 
 /* LEARNING AREAS */
-
-.discover-learning {
-    padding: 90px 0;
-}
+.discover-learning { padding: 90px 0; }
 
 .discover-learning-card {
     height: 100%;
@@ -381,9 +387,7 @@ function discoverEscape($value) {
     transition: transform .5s;
 }
 
-.discover-learning-card:hover .discover-learning-image img {
-    transform: scale(1.07);
-}
+.discover-learning-card:hover .discover-learning-image img { transform: scale(1.07); }
 
 .discover-learning-number {
     position: absolute;
@@ -397,9 +401,7 @@ function discoverEscape($value) {
     font-weight: 850;
 }
 
-.discover-learning-body {
-    padding: 25px;
-}
+.discover-learning-body { padding: 25px; }
 
 .discover-learning-body h3 {
     color: var(--discover-primary);
@@ -425,12 +427,9 @@ function discoverEscape($value) {
     text-decoration: none;
 }
 
-.discover-learning-body a:hover {
-    color: #B68A23;
-}
+.discover-learning-body a:hover { color: #B68A23; }
 
 /* SCHOOL VALUES */
-
 .discover-values {
     padding: 90px 0;
     background: var(--discover-primary);
@@ -438,17 +437,9 @@ function discoverEscape($value) {
     position: relative;
 }
 
-.discover-values .discover-section-heading h2 {
-    color: white;
-}
-
-.discover-values .discover-section-heading p {
-    color: rgba(255,255,255,.75);
-}
-
-.discover-values .discover-eyebrow {
-    color: var(--discover-gold);
-}
+.discover-values .discover-section-heading h2 { color: white; }
+.discover-values .discover-section-heading p { color: rgba(255,255,255,.75); }
+.discover-values .discover-eyebrow { color: var(--discover-gold); }
 
 .discover-value-card {
     height: 100%;
@@ -464,10 +455,7 @@ function discoverEscape($value) {
     transform: translateY(-6px);
 }
 
-.discover-value-card i {
-    font-size: 32px;
-    color: var(--discover-gold);
-}
+.discover-value-card i { font-size: 32px; color: var(--discover-gold); }
 
 .discover-value-card h3 {
     font-size: 18px;
@@ -483,12 +471,7 @@ function discoverEscape($value) {
 }
 
 /* DISCOVER CTA */
-
-.discover-cta {
-    padding: 80px 20px;
-    text-align: center;
-    background: white;
-}
+.discover-cta { padding: 80px 20px; text-align: center; background: white; }
 
 .discover-cta h2 {
     color: var(--discover-primary);
@@ -505,90 +488,63 @@ function discoverEscape($value) {
 }
 
 /* RESPONSIVE */
-
 @media(max-width: 768px) {
-    .discover-hero {
-        min-height: 490px;
-        padding: 80px 18px;
-    }
-
-    .discover-intro,
-    .discover-highlights,
-    .discover-learning,
-    .discover-values {
-        padding: 65px 0;
-    }
-
-    .discover-intro-image,
-    .discover-intro-image img {
-        min-height: 300px;
-    }
-
-    .discover-intro-content {
-        padding-top: 15px;
-    }
-
-    .discover-learning-image {
-        height: 220px;
-    }
+    .discover-hero { min-height: 490px; padding: 80px 18px; }
+    .discover-intro, .discover-highlights, .discover-learning, .discover-values { padding: 65px 0; }
+    .discover-intro-image, .discover-intro-image img { min-height: 300px; }
+    .discover-intro-content { padding-top: 15px; }
+    .discover-learning-image { height: 220px; }
 }
 
 @media(max-width: 480px) {
-    .discover-hero h1 {
-        font-size: 39px;
-    }
+    .discover-hero h1 { font-size: 39px; }
+    .discover-hero p { font-size: 15px; }
+    .discover-buttons { flex-direction: column; }
+    .discover-btn-primary, .discover-btn-outline { justify-content: center; }
+}
 
-    .discover-hero p {
-        font-size: 15px;
-    }
-
-    .discover-buttons {
-        flex-direction: column;
-    }
-
-    .discover-btn-primary,
-    .discover-btn-outline {
-        justify-content: center;
-    }
+@media(prefers-reduced-motion: reduce) {
+    .discover-hero .hero-slide { transition: none; transform: none; }
+    .discover-highlight-card, .discover-learning-card, .discover-value-card,
+    .discover-btn-primary, .discover-btn-outline { transition: none; }
 }
 </style>
 
 <main class="discover-page">
 
-    <!-- HERO -->
+    <!-- HERO WITH AUTOMATIC SLIDESHOW -->
     <section class="discover-hero">
+        <div class="hero-slider" aria-hidden="true">
+            <?php foreach ($slides as $index => $slide): ?>
+                <div
+                    class="hero-slide <?= $index === 0 ? 'active' : '' ?>"
+                    style="background-image: url('<?= discoverEscape($slide['image']) ?>')"
+                ></div>
+            <?php endforeach; ?>
+        </div>
+
         <div class="container">
             <div class="discover-hero-content">
-
                 <span class="discover-label">
                     <i class="bi bi-stars"></i>
                     WELCOME TO GS KIGEME-A
                 </span>
 
-                <h1>
-                    Discover a Place to
-                    <span>Learn and Grow</span>
-                </h1>
+                <h1>Discover a Place to <span>Learn and Grow</span></h1>
 
                 <p>
-                    Explore the learning environment, educational
-                    opportunities and school community of GS KIGEME-A.
-                    Discover a place where learners are encouraged
-                    to develop knowledge, talents and positive values.
+                    Explore the learning environment, educational opportunities and school community of GS KIGEME-A.
+                    Discover a place where learners are encouraged to develop knowledge, talents and positive values.
                 </p>
 
                 <div class="discover-buttons">
                     <a href="#about-discover" class="discover-btn-primary">
-                        Discover Our School
-                        <i class="bi bi-arrow-down"></i>
+                        Discover Our School <i class="bi bi-arrow-down"></i>
                     </a>
-
                     <a href="contact.php" class="discover-btn-outline">
-                        <i class="bi bi-envelope"></i>
-                        Contact Us
+                        <i class="bi bi-envelope"></i> Contact Us
                     </a>
                 </div>
-
             </div>
         </div>
     </section>
@@ -597,75 +553,41 @@ function discoverEscape($value) {
     <section class="discover-intro" id="about-discover">
         <div class="container">
             <div class="row g-5 align-items-center">
-
                 <div class="col-lg-6">
                     <div class="discover-intro-image">
-
-                        <img
-                            src="images/school.jpg"
-                            alt="GS KIGEME-A school environment"
-                            loading="lazy"
-                        >
-
+                        <img src="images/school.jpg" alt="GS KIGEME-A school environment" loading="lazy">
                         <div class="discover-image-label">
                             <i class="bi bi-mortarboard-fill me-2"></i>
                             GS KIGEME-A — Indatwa n'Inkesha
                         </div>
-
                     </div>
                 </div>
 
                 <div class="col-lg-6">
                     <div class="discover-intro-content">
-
-                        <span class="discover-eyebrow">
-                            Get to Know Our School
-                        </span>
-
-                        <h2>
-                            Discover the Spirit of GS KIGEME-A
-                        </h2>
-
+                        <span class="discover-eyebrow">Get to Know Our School</span>
+                        <h2>Discover the Spirit of GS KIGEME-A</h2>
                         <p>
-                            GS KIGEME-A is a school community in Kigeme,
-                            Nyamagabe District, Rwanda. Its identity is
-                            represented by the spirit of learning,
-                            personal development and community.
+                            GS KIGEME-A is a school community in Kigeme, Nyamagabe District, Rwanda.
+                            Its identity is represented by the spirit of learning, personal development and community.
                         </p>
-
                         <p>
-                            We aim to provide learners with opportunities
-                            to develop academically, socially and morally
+                            We aim to provide learners with opportunities to develop academically, socially and morally
                             while preparing them for future responsibilities.
                         </p>
 
                         <ul class="discover-checks">
-                            <li>
-                                <i class="bi bi-check-circle-fill"></i>
-                                A learning-focused school environment
-                            </li>
-                            <li>
-                                <i class="bi bi-check-circle-fill"></i>
-                                Opportunities for student participation
-                            </li>
-                            <li>
-                                <i class="bi bi-check-circle-fill"></i>
-                                Encouragement of positive values
-                            </li>
-                            <li>
-                                <i class="bi bi-check-circle-fill"></i>
-                                Personal growth and responsible citizenship
-                            </li>
+                            <li><i class="bi bi-check-circle-fill"></i> A learning-focused school environment</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Opportunities for student participation</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Encouragement of positive values</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Personal growth and responsible citizenship</li>
                         </ul>
 
                         <a href="about.php" class="discover-btn-primary">
-                            Learn More About Us
-                            <i class="bi bi-arrow-right"></i>
+                            Learn More About Us <i class="bi bi-arrow-right"></i>
                         </a>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -673,39 +595,27 @@ function discoverEscape($value) {
     <!-- SCHOOL HIGHLIGHTS -->
     <section class="discover-highlights">
         <div class="container">
-
             <div class="discover-section-heading">
                 <span class="discover-eyebrow">What Defines Our School</span>
                 <h2>Opportunities to Discover Your Potential</h2>
                 <p>
-                    Education is about more than academic knowledge.
-                    It is also about developing the skills, character
-                    and confidence needed for life.
+                    Education is about more than academic knowledge. It is also about developing the skills,
+                    character and confidence needed for life.
                 </p>
             </div>
 
             <div class="row g-4">
-
                 <?php foreach ($schoolHighlights as $highlight): ?>
-
                     <div class="col-sm-6 col-lg-3">
                         <div class="discover-highlight-card">
-
                             <div class="discover-highlight-icon">
                                 <i class="bi <?= discoverEscape($highlight['icon']) ?>"></i>
                             </div>
-
                             <h3><?= discoverEscape($highlight['title']) ?></h3>
-
-                            <p>
-                                <?= discoverEscape($highlight['description']) ?>
-                            </p>
-
+                            <p><?= discoverEscape($highlight['description']) ?></p>
                         </div>
                     </div>
-
                 <?php endforeach; ?>
-
             </div>
         </div>
     </section>
@@ -713,62 +623,41 @@ function discoverEscape($value) {
     <!-- LEARNING EXPERIENCES -->
     <section class="discover-learning">
         <div class="container">
-
             <div class="discover-section-heading">
                 <span class="discover-eyebrow">Explore School Life</span>
                 <h2>Discover Different Learning Experiences</h2>
                 <p>
-                    Explore some of the areas that contribute to
-                    learning, creativity and student development
-                    at GS KIGEME-A.
+                    Explore some of the areas that contribute to learning, creativity and student development at GS KIGEME-A.
                 </p>
             </div>
 
             <div class="row g-4">
-
                 <?php foreach ($learningAreas as $area): ?>
-
                     <div class="col-md-6 col-lg-4">
                         <article class="discover-learning-card">
-
                             <div class="discover-learning-image">
-
                                 <img
                                     src="<?= discoverEscape($area['image']) ?>"
                                     alt="<?= discoverEscape($area['title']) ?>"
                                     loading="lazy"
                                     onerror="this.style.display='none'"
                                 >
-
-                                <span class="discover-learning-number">
-                                    <?= discoverEscape($area['number']) ?>
-                                </span>
-
+                                <span class="discover-learning-number"><?= discoverEscape($area['number']) ?></span>
                             </div>
 
                             <div class="discover-learning-body">
-
                                 <h3>
                                     <i class="bi <?= discoverEscape($area['icon']) ?> me-2"></i>
                                     <?= discoverEscape($area['title']) ?>
                                 </h3>
-
-                                <p>
-                                    <?= discoverEscape($area['description']) ?>
-                                </p>
-
+                                <p><?= discoverEscape($area['description']) ?></p>
                                 <a href="<?= discoverEscape($area['link']) ?>">
-                                    Explore More
-                                    <i class="bi bi-arrow-right"></i>
+                                    Explore More <i class="bi bi-arrow-right"></i>
                                 </a>
-
                             </div>
-
                         </article>
                     </div>
-
                 <?php endforeach; ?>
-
             </div>
         </div>
     </section>
@@ -776,27 +665,20 @@ function discoverEscape($value) {
     <!-- SCHOOL VALUES -->
     <section class="discover-values">
         <div class="container">
-
             <div class="discover-section-heading">
                 <span class="discover-eyebrow">Our Foundation</span>
                 <h2>Values That Guide Our Community</h2>
                 <p>
-                    Positive values help learners grow into
-                    respectful, responsible and active members
-                    of their communities.
+                    Positive values help learners grow into respectful, responsible and active members of their communities.
                 </p>
             </div>
 
             <div class="row g-4">
-
                 <div class="col-sm-6 col-lg-3">
                     <div class="discover-value-card">
                         <i class="bi bi-shield-check"></i>
                         <h3>Integrity</h3>
-                        <p>
-                            Encouraging honesty, responsibility
-                            and doing what is right.
-                        </p>
+                        <p>Encouraging honesty, responsibility and doing what is right.</p>
                     </div>
                 </div>
 
@@ -804,10 +686,7 @@ function discoverEscape($value) {
                     <div class="discover-value-card">
                         <i class="bi bi-award"></i>
                         <h3>Excellence</h3>
-                        <p>
-                            Striving for improvement and giving
-                            our best in every learning experience.
-                        </p>
+                        <p>Striving for improvement and giving our best in every learning experience.</p>
                     </div>
                 </div>
 
@@ -815,10 +694,7 @@ function discoverEscape($value) {
                     <div class="discover-value-card">
                         <i class="bi bi-people"></i>
                         <h3>Respect</h3>
-                        <p>
-                            Valuing every individual and promoting
-                            understanding within the community.
-                        </p>
+                        <p>Valuing every individual and promoting understanding within the community.</p>
                     </div>
                 </div>
 
@@ -826,13 +702,9 @@ function discoverEscape($value) {
                     <div class="discover-value-card">
                         <i class="bi bi-heart"></i>
                         <h3>Service</h3>
-                        <p>
-                            Inspiring learners to care for others
-                            and contribute positively to society.
-                        </p>
+                        <p>Inspiring learners to care for others and contribute positively to society.</p>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -840,40 +712,44 @@ function discoverEscape($value) {
     <!-- CALL TO ACTION -->
     <section class="discover-cta">
         <div class="container">
-
-            <span class="discover-eyebrow">
-                Your Journey Starts Here
-            </span>
-
+            <span class="discover-eyebrow">Your Journey Starts Here</span>
             <h2>Discover More About GS KIGEME-A</h2>
-
             <p>
-                Explore our school pages and learn more about
-                the people, learning opportunities and activities
+                Explore our school pages and learn more about the people, learning opportunities and activities
                 that make up our school community.
             </p>
 
             <div class="discover-buttons justify-content-center">
-
                 <a href="staff.php" class="discover-btn-primary">
-                    Meet Our Staff
-                    <i class="bi bi-people"></i>
+                    Meet Our Staff <i class="bi bi-people"></i>
                 </a>
-
                 <a href="activities.php" class="discover-btn-outline"
                    style="background:#104B32;color:white;border-color:#104B32;">
-                    Explore Activities
-                    <i class="bi bi-arrow-right"></i>
+                    Explore Activities <i class="bi bi-arrow-right"></i>
                 </a>
-
             </div>
-
         </div>
     </section>
-
 </main>
 
-<!-- BOOTSTRAP JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<?php include 'footer.php'; ?>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const hero = document.querySelector('.discover-hero');
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const slides = hero.querySelectorAll('.hero-slide');
+    if (slides.length < 2) return;
+
+    let currentSlide = 0;
+
+    window.setInterval(function () {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }, 5000);
+});
+</script>
+
+<?php include __DIR__ . '/footer.php'; ?>
