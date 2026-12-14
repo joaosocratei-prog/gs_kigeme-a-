@@ -1,6 +1,17 @@
 <?php
 $pageTitle = 'Academics | GS KIGEME -A-';
 $metaDescription = 'Explore the academic environment and learning approach at GS KIGEME -A-.';
+$slides = [
+    [
+        'image' => 'images/activities/environment.jpg'
+    ],
+    [
+        'image' => 'images/activities/science.jpg'
+    ],
+    [
+        'image' => 'images/activities/spiritual.jpg'
+    ]
+];
 ?>
 <!doctype html>
 <html lang="en">
@@ -27,6 +38,36 @@ $metaDescription = 'Explore the academic environment and learning approach at GS
             --shadow: 0 18px 50px rgba(6, 59, 37, .09);
             --radius: 22px;
         }
+        .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: var(--deep-green);
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.2s ease-in-out,
+                transform 6s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
 
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -73,15 +114,26 @@ $metaDescription = 'Explore the academic environment and learning approach at GS
             min-height: 430px;
             overflow: hidden;
             isolation: isolate;
-            background:
-                linear-gradient(90deg, rgba(4, 42, 26, .95), rgba(6, 59, 37, .72) 58%, rgba(6, 59, 37, .38)),
-                url("images/academics.jpg") center/cover no-repeat,
-                var(--deep-green);
+            background: var(--deep-green);
+        }
+        .academic-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                rgba(4, 42, 26, .88) 0%,
+                rgba(6, 59, 37, .70) 58%,
+                rgba(6, 59, 37, .48) 100%
+            );
         }
         .academic-hero::after {
             content: "";
             position: absolute;
-            z-index: -1;
+            z-index: 1;
+            pointer-events: none;
             width: 440px;
             height: 440px;
             right: -130px;
@@ -90,7 +142,13 @@ $metaDescription = 'Explore the academic environment and learning approach at GS
             border-radius: 50%;
             box-shadow: 0 0 0 48px rgba(255,255,255,.035), 0 0 0 96px rgba(255,255,255,.025);
         }
-        .hero-content { max-width: 760px; padding: 82px 0; color: #fff; }
+        .academic-hero .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            padding: 82px 0;
+            color: #fff;
+        }
         .hero-label {
             display: inline-block;
             padding: 8px 15px;
@@ -240,8 +298,15 @@ $metaDescription = 'Explore the academic environment and learning approach at GS
 
         @media (max-width: 767.98px) {
             .section-space { padding: 64px 0; }
-            .academic-hero { min-height: 380px; }
-            .hero-content { padding: 68px 0; }
+            .academic-hero { min-height: 400px; }
+            .academic-hero .hero-content { padding: 68px 0; }
+            .academic-hero::before {
+                background: linear-gradient(
+                    90deg,
+                    rgba(4, 42, 26, .88),
+                    rgba(6, 59, 37, .68)
+                );
+            }
             .intro-panel { padding: 26px; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -258,7 +323,14 @@ $metaDescription = 'Explore the academic environment and learning approach at GS
 <main>
     <!-- Hero -->
     <section class="academic-hero">
-        
+        <div class="hero-slider" aria-hidden="true">
+    <?php foreach ($slides as $index => $slide): ?>
+        <div
+            class="hero-slide <?= $index === 0 ? 'active' : '' ?>"
+            style="background-image: url('<?= htmlspecialchars($slide['image'], ENT_QUOTES, 'UTF-8') ?>')"
+        ></div>
+    <?php endforeach; ?>
+</div>
         <div class="container">
             <div class="hero-content">
                 <span class="hero-label">GS KIGEME -A- · Academic life</span>
@@ -421,6 +493,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.12 });
 
     items.forEach(item => observer.observe(item));
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.hero-slider').forEach((slider) => {
+        const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+
+        if (slides.length <= 1 || reduceMotion) return;
+
+        let currentSlide = slides.findIndex((slide) =>
+            slide.classList.contains('active')
+        );
+
+        if (currentSlide < 0) {
+            currentSlide = 0;
+            slides[currentSlide].classList.add('active');
+        }
+
+        window.setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+    });
 });
 </script>
 </body>
