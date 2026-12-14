@@ -17,7 +17,7 @@ $staffMembers = [
         'department' => 'Administration',
         'qualification' => 'Add qualification here',
         'description' => 'Add a short biography and responsibilities here.',
-        'photo' => '',
+        'photo' => 'images/headteacher.png',
         'initials' => 'SM'
     ],
     [
@@ -26,7 +26,7 @@ $staffMembers = [
         'department' => 'Administration',
         'qualification' => 'Add qualification here',
         'description' => 'Add a short biography and responsibilities here.',
-        'photo' => '',
+        'photo' => 'images/cloudine.png',
         'initials' => 'SM'
     ],
     [
@@ -35,7 +35,7 @@ $staffMembers = [
         'department' => 'Teaching',
         'qualification' => 'Add qualification here',
         'description' => 'Add a short biography and responsibilities here.',
-        'photo' => '',
+        'photo' => 'images/englisgteacher.png',
         'initials' => 'SM'
     ],
     [
@@ -44,7 +44,7 @@ $staffMembers = [
         'department' => 'Teaching',
         'qualification' => 'Add qualification here',
         'description' => 'Add a short biography and responsibilities here.',
-        'photo' => '',
+        'photo' => 'images/englisgteacher.png',
         'initials' => 'SM'
     ],
     [
@@ -53,7 +53,7 @@ $staffMembers = [
         'department' => 'Teaching',
         'qualification' => 'Add qualification here',
         'description' => 'Add a short biography and responsibilities here.',
-        'photo' => '',
+        'photo' => 'images/englisgteacher.png',
         'initials' => 'SM'
     ],
     [
@@ -62,7 +62,7 @@ $staffMembers = [
         'department' => 'Support',
         'qualification' => 'Add qualification here',
         'description' => 'Add a short biography and responsibilities here.',
-        'photo' => '',
+        'photo' => 'images/englisgteacher.png',
         'initials' => 'SM'
     ],
 ];
@@ -75,6 +75,17 @@ $totalStaff = count($staffMembers);
 $administrationCount = count(array_filter($staffMembers, fn($s) => $s['department'] === 'Administration'));
 $teachingCount = count(array_filter($staffMembers, fn($s) => $s['department'] === 'Teaching'));
 $supportCount = count(array_filter($staffMembers, fn($s) => $s['department'] === 'Support'));
+$slides = [
+    [
+        'image' => 'images/activities/environment.jpg'
+    ],
+    [
+        'image' => 'images/activities/science.jpg'
+    ],
+    [
+        'image' => 'images/activities/spiritual.jpg'
+    ]
+];
 ?>
 
 <!-- Bootstrap CSS -->
@@ -97,6 +108,35 @@ $supportCount = count(array_filter($staffMembers, fn($s) => $s['department'] ===
     --staff-dark: #173B2B;
     --staff-text: #59665E;
 }
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.2s ease-in-out,
+                transform 6s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
 
 .staff-page {
     background: var(--staff-light);
@@ -104,6 +144,7 @@ $supportCount = count(array_filter($staffMembers, fn($s) => $s['department'] ===
     font-family: 'Inter', 'Segoe UI', sans-serif;
     overflow: hidden;
 }
+
 
 /* HERO SECTION */
 
@@ -593,6 +634,14 @@ $supportCount = count(array_filter($staffMembers, fn($s) => $s['department'] ===
 
     <!-- HERO -->
     <section class="staff-hero">
+        <div class="hero-slider" aria-hidden="true">
+    <?php foreach ($slides as $index => $slide): ?>
+        <div
+            class="hero-slide <?= $index === 0 ? 'active' : '' ?>"
+            style="background-image: url('<?= htmlspecialchars($slide['image'], ENT_QUOTES, 'UTF-8') ?>')"
+        ></div>
+    <?php endforeach; ?>
+</div>
         <div class="staff-hero-content">
             <span class="staff-label">
                 <i class="bi bi-people-fill me-2"></i>
@@ -943,6 +992,31 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('modalDescription').textContent =
             button.dataset.description;
     });
+
+});
+</script>
+<script>
+document.querySelectorAll('.hero-slider').forEach(function(slider) {
+
+    const slides = slider.querySelectorAll('.hero-slide');
+
+    if (slides.length <= 1) return;
+
+    let currentSlide = 0;
+
+    setInterval(function() {
+
+        slides[currentSlide].classList.remove('active');
+
+        currentSlide++;
+
+        if (currentSlide >= slides.length) {
+            currentSlide = 0;
+        }
+
+        slides[currentSlide].classList.add('active');
+
+    }, 5000);
 
 });
 </script>
