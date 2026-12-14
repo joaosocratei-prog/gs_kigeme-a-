@@ -1,6 +1,17 @@
 <?php
 $pageTitle = 'About Us | GS KIGEME -A-';
 $metaDescription = 'Learn about GS KIGEME -A-, its background, mission, vision and values.';
+$slides = [
+    [
+        'image' => 'images/activities/environment.jpg'
+    ],
+    [
+        'image' => 'images/activities/science.jpg'
+    ],
+    [
+        'image' => 'images/activities/spiritual.jpg'
+    ]
+];// make slide
 
 ?>
 <!doctype html>
@@ -28,6 +39,30 @@ $metaDescription = 'Learn about GS KIGEME -A-, its background, mission, vision a
             --shadow: 0 18px 50px rgba(6, 59, 37, .10);
             --radius: 22px;
         }
+        .hero-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: var(--deep-green);
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.2s ease-in-out, transform 6s ease;
+    will-change: opacity, transform;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
 
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -68,21 +103,42 @@ $metaDescription = 'Learn about GS KIGEME -A-, its background, mission, vision a
 
         /* Page hero */
         .about-hero {
-            position: relative;
-            min-height: 440px;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            isolation: isolate;
-            background:
-                linear-gradient(90deg, rgba(4, 42, 26, .94), rgba(6, 59, 37, .72) 55%, rgba(6, 59, 37, .35)),
-                url("images/OVERVIEW.jpg") center/cover no-repeat,
-                var(--deep-green);
-        }
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--deep-green);
+}
+
+.about-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(3, 35, 20, .76) 0%,
+        rgba(3, 35, 20, .52) 52%,
+        rgba(3, 35, 20, .24) 100%
+    );
+}
+
+.about-hero .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    padding: 100px 0;
+    color: #fff;
+}
+
         .about-hero::after {
             content: "";
             position: absolute;
-            z-index: -1;
+            z-index: 1;
+            pointer-events: none;
             width: 420px;
             height: 420px;
             right: -120px;
@@ -277,7 +333,9 @@ $metaDescription = 'Learn about GS KIGEME -A-, its background, mission, vision a
 
         @media (max-width: 767.98px) {
             .section-space { padding: 65px 0; }
-            .about-hero { min-height: 390px; }
+            .about-hero { min-height: 470px; }
+            .about-hero .hero-content { padding: 76px 0; }
+            .about-hero::before { background: linear-gradient(90deg, rgba(3,35,20,.78), rgba(3,35,20,.48)); }
             .hero-content { padding: 70px 0; }
             .intro-image { min-height: 280px; }
             .since-card { left: 8px; bottom: 28px; }
@@ -298,6 +356,14 @@ $metaDescription = 'Learn about GS KIGEME -A-, its background, mission, vision a
     
     <!-- Hero -->
     <section class="about-hero">
+        <div class="hero-slider" aria-hidden="true">
+    <?php foreach ($slides as $index => $slide): ?>
+        <div
+            class="hero-slide <?= $index === 0 ? 'active' : '' ?>"
+            style="background-image: url('<?= htmlspecialchars($slide['image'], ENT_QUOTES, 'UTF-8') ?>')"
+        ></div>
+    <?php endforeach; ?>
+</div>
 
         
         <div class="container">
@@ -502,6 +568,24 @@ $metaDescription = 'Learn about GS KIGEME -A-, its background, mission, vision a
         }, { threshold: 0.12 });
         items.forEach(item => observer.observe(item));
     });
+</script>
+<script>
+document.querySelectorAll('.hero-slider').forEach(function (slider) {
+    const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+    if (slides.length <= 1) return;
+
+    // Respect visitors who prefer reduced motion.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let currentSlide = slides.findIndex(slide => slide.classList.contains('active'));
+    if (currentSlide < 0) currentSlide = 0;
+
+    window.setInterval(function () {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }, 5000);
+});
 </script>
 </body>
 </html>
