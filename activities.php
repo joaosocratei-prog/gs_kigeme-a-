@@ -1,6 +1,5 @@
-
 <?php
-include 'navbar.php';
+include __DIR__ . '/navbar.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -9,6 +8,12 @@ include 'navbar.php';
 | Store activity photos inside: images/activities/
 |--------------------------------------------------------------------------
 */
+
+$slides = [
+    ['image' => 'images/activities/sports.jpg'],
+    ['image' => 'images/activities/science.jpg'],
+    ['image' => 'images/activities/culture.jpg'],
+];
 
 $activities = [
     [
@@ -68,7 +73,7 @@ $activities = [
 ];
 
 function activityEscape($value) {
-    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
 $totalActivities = count($activities);
@@ -104,26 +109,53 @@ $categories = array_unique(array_column($activities, 'category'));
     overflow: hidden;
 }
 
-/* HERO */
-
+/* HERO PHOTO SLIDER */
 .activities-hero {
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
     min-height: 440px;
     padding: 100px 20px;
     display: flex;
     align-items: center;
     text-align: center;
     color: white;
-    background:
-        linear-gradient(115deg, rgba(10,48,32,.96), rgba(23,107,70,.83)),
-        url('images/school.jpg') center/cover no-repeat;
+    background: var(--activity-primary);
+}
+
+.hero-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: var(--activity-primary);
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.2s ease-in-out, transform 6s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .activities-hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 80% 20%, rgba(242,196,91,.16), transparent 35%);
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(242,196,91,.16), transparent 35%),
+        linear-gradient(115deg, rgba(10,48,32,.88), rgba(23,107,70,.67));
 }
 
 .activities-hero::after {
@@ -131,6 +163,7 @@ $categories = array_unique(array_column($activities, 'category'));
     height: 7px;
     background: var(--activity-gold);
     position: absolute;
+    z-index: 3;
     bottom: 0;
     left: 0;
     width: 100%;
@@ -138,7 +171,7 @@ $categories = array_unique(array_column($activities, 'category'));
 
 .activities-hero-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     max-width: 850px;
     margin: auto;
 }
@@ -171,16 +204,13 @@ $categories = array_unique(array_column($activities, 'category'));
 .activities-hero p {
     max-width: 700px;
     margin: auto;
-    color: rgba(255,255,255,.86);
+    color: rgba(255,255,255,.92);
     font-size: 17px;
     line-height: 1.8;
 }
 
 /* INTRODUCTION */
-
-.activities-intro {
-    padding: 85px 0 55px;
-}
+.activities-intro { padding: 85px 0 55px; }
 
 .section-heading {
     max-width: 730px;
@@ -210,10 +240,7 @@ $categories = array_unique(array_column($activities, 'category'));
 }
 
 /* HIGHLIGHTS */
-
-.activity-highlights {
-    margin-top: -5px;
-}
+.activity-highlights { margin-top: -5px; }
 
 .highlight-card {
     display: flex;
@@ -228,9 +255,7 @@ $categories = array_unique(array_column($activities, 'category'));
     transition: .3s ease;
 }
 
-.highlight-card:hover {
-    transform: translateY(-6px);
-}
+.highlight-card:hover { transform: translateY(-6px); }
 
 .highlight-icon {
     flex-shrink: 0;
@@ -258,10 +283,7 @@ $categories = array_unique(array_column($activities, 'category'));
 }
 
 /* FEATURED ACTIVITY */
-
-.featured-section {
-    padding: 80px 0 30px;
-}
+.featured-section { padding: 80px 0 30px; }
 
 .featured-box {
     position: relative;
@@ -321,10 +343,7 @@ $categories = array_unique(array_column($activities, 'category'));
 }
 
 /* ACTIVITY DIRECTORY */
-
-.activities-directory {
-    padding: 85px 0;
-}
+.activities-directory { padding: 85px 0; }
 
 .activity-tools {
     display: flex;
@@ -388,7 +407,6 @@ $categories = array_unique(array_column($activities, 'category'));
 }
 
 /* ACTIVITY CARDS */
-
 .activity-card {
     height: 100%;
     overflow: hidden;
@@ -418,9 +436,7 @@ $categories = array_unique(array_column($activities, 'category'));
     transition: transform .5s ease;
 }
 
-.activity-card:hover .activity-card-image img {
-    transform: scale(1.07);
-}
+.activity-card:hover .activity-card-image img { transform: scale(1.07); }
 
 .activity-image-icon {
     position: absolute;
@@ -448,9 +464,7 @@ $categories = array_unique(array_column($activities, 'category'));
     font-weight: 850;
 }
 
-.activity-card-body {
-    padding: 23px;
-}
+.activity-card-body { padding: 23px; }
 
 .activity-card-body h3 {
     color: var(--activity-primary);
@@ -485,9 +499,7 @@ $categories = array_unique(array_column($activities, 'category'));
     font-weight: 850;
 }
 
-.activity-details-btn:hover {
-    color: #B68A23;
-}
+.activity-details-btn:hover { color: #B68A23; }
 
 .activity-empty {
     display: none;
@@ -498,12 +510,8 @@ $categories = array_unique(array_column($activities, 'category'));
     color: var(--activity-text);
 }
 
-/* BENEFITS SECTION */
-
-.benefits-section {
-    padding: 85px 0;
-    background: white;
-}
+/* BENEFITS */
+.benefits-section { padding: 85px 0; background: white; }
 
 .benefit-card {
     height: 100%;
@@ -539,7 +547,6 @@ $categories = array_unique(array_column($activities, 'category'));
 }
 
 /* CALL TO ACTION */
-
 .activities-cta {
     padding: 70px 20px;
     text-align: center;
@@ -577,7 +584,6 @@ $categories = array_unique(array_column($activities, 'category'));
 }
 
 /* MODAL */
-
 .activity-modal .modal-content {
     overflow: hidden;
     border: none;
@@ -590,90 +596,69 @@ $categories = array_unique(array_column($activities, 'category'));
     border: none;
 }
 
-.activity-modal .modal-title {
-    font-weight: 850;
-}
-
-.activity-modal .btn-close {
-    filter: brightness(0) invert(1);
-}
-
-.activity-modal .modal-body {
-    padding: 28px;
-    color: var(--activity-text);
-    line-height: 1.8;
-}
-
-.activity-modal h4 {
-    color: var(--activity-primary);
-    font-weight: 850;
-}
+.activity-modal .modal-title { font-weight: 850; }
+.activity-modal .btn-close { filter: brightness(0) invert(1); }
+.activity-modal .modal-body { padding: 28px; color: var(--activity-text); line-height: 1.8; }
+.activity-modal h4 { color: var(--activity-primary); font-weight: 850; }
 
 /* RESPONSIVE */
-
 @media (max-width: 768px) {
-    .activities-hero {
-        min-height: 370px;
-        padding: 75px 18px;
+    .activities-hero { min-height: 390px; padding: 75px 18px; }
+
+    .activities-hero::before {
+        background:
+            radial-gradient(circle at 80% 20%, rgba(242,196,91,.12), transparent 35%),
+            linear-gradient(110deg, rgba(10,48,32,.9), rgba(23,107,70,.72));
     }
 
     .activities-intro,
     .activities-directory,
-    .benefits-section {
-        padding: 65px 0;
-    }
+    .benefits-section { padding: 65px 0; }
 
-    .featured-box {
-        grid-template-columns: 1fr;
-    }
+    .featured-box { grid-template-columns: 1fr; }
 
     .featured-image,
-    .featured-image img {
-        min-height: 240px;
-        height: 240px;
-    }
+    .featured-image img { min-height: 240px; height: 240px; }
 
-    .featured-content {
-        padding: 32px 25px;
-    }
-
-    .activity-tools {
-        align-items: stretch;
-    }
-
-    .activity-search {
-        width: 100%;
-    }
-
-    .activity-filters {
-        justify-content: center;
-    }
-
-    .activity-filter {
-        flex: 1 1 auto;
-    }
+    .featured-content { padding: 32px 25px; }
+    .activity-tools { align-items: stretch; }
+    .activity-search { width: 100%; }
+    .activity-filters { justify-content: center; }
+    .activity-filter { flex: 1 1 auto; }
 }
 
 @media (max-width: 480px) {
-    .activities-hero p {
-        font-size: 15px;
-    }
+    .activities-hero p { font-size: 15px; }
+    .activity-card-body { padding: 19px; }
+}
 
-    .activity-card-body {
-        padding: 19px;
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide,
+    .activity-card,
+    .activity-card-image img,
+    .highlight-card,
+    .benefit-card,
+    .activities-cta a {
+        transition-duration: .01ms !important;
     }
 }
 </style>
 
-
 <main class="activities-page">
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION WITH AUTOMATIC PHOTO SLIDER -->
     <section class="activities-hero">
-        
+        <div class="hero-slider" aria-hidden="true">
+            <?php foreach ($slides as $index => $slide): ?>
+                <div
+                    class="hero-slide <?= $index === 0 ? 'active' : '' ?>"
+                    style="background-image: url('<?= activityEscape($slide['image']) ?>')"
+                ></div>
+            <?php endforeach; ?>
+        </div>
+
         <div class="container">
             <div class="activities-hero-content">
-
                 <span class="activities-tag">
                     <i class="bi bi-stars"></i>
                     LIFE BEYOND THE CLASSROOM
@@ -689,7 +674,6 @@ $categories = array_unique(array_column($activities, 'category'));
                     to discover talents, develop skills, build friendships
                     and become responsible leaders.
                 </p>
-
             </div>
         </div>
     </section>
@@ -697,7 +681,6 @@ $categories = array_unique(array_column($activities, 'category'));
     <!-- INTRODUCTION -->
     <section class="activities-intro">
         <div class="container">
-
             <div class="section-heading">
                 <span class="eyebrow">Explore. Participate. Grow.</span>
                 <h2>Making Every School Experience Count</h2>
@@ -709,55 +692,30 @@ $categories = array_unique(array_column($activities, 'category'));
             </div>
 
             <div class="row g-4 activity-highlights">
-
                 <div class="col-sm-6 col-lg-3">
                     <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <i class="bi bi-trophy"></i>
-                        </div>
-                        <div>
-                            <h4>Discover Talents</h4>
-                            <p>Explore personal interests and abilities.</p>
-                        </div>
+                        <div class="highlight-icon"><i class="bi bi-trophy"></i></div>
+                        <div><h4>Discover Talents</h4><p>Explore personal interests and abilities.</p></div>
                     </div>
                 </div>
-
                 <div class="col-sm-6 col-lg-3">
                     <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <i class="bi bi-people"></i>
-                        </div>
-                        <div>
-                            <h4>Build Teamwork</h4>
-                            <p>Learn cooperation and respect for others.</p>
-                        </div>
+                        <div class="highlight-icon"><i class="bi bi-people"></i></div>
+                        <div><h4>Build Teamwork</h4><p>Learn cooperation and respect for others.</p></div>
                     </div>
                 </div>
-
                 <div class="col-sm-6 col-lg-3">
                     <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <i class="bi bi-lightbulb"></i>
-                        </div>
-                        <div>
-                            <h4>Think Creatively</h4>
-                            <p>Develop ideas and solve real problems.</p>
-                        </div>
+                        <div class="highlight-icon"><i class="bi bi-lightbulb"></i></div>
+                        <div><h4>Think Creatively</h4><p>Develop ideas and solve real problems.</p></div>
                     </div>
                 </div>
-
                 <div class="col-sm-6 col-lg-3">
                     <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <i class="bi bi-person-check"></i>
-                        </div>
-                        <div>
-                            <h4>Become Leaders</h4>
-                            <p>Grow confidence and responsibility.</p>
-                        </div>
+                        <div class="highlight-icon"><i class="bi bi-person-check"></i></div>
+                        <div><h4>Become Leaders</h4><p>Grow confidence and responsibility.</p></div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -765,23 +723,19 @@ $categories = array_unique(array_column($activities, 'category'));
     <!-- FEATURED ACTIVITY -->
     <section class="featured-section">
         <div class="container">
-
             <div class="featured-box">
-
                 <div class="featured-image">
                     <img
                         src="images/activities/sports.jpg"
                         alt="Students participating in sports"
+                        loading="lazy"
                         onerror="this.style.display='none'"
                     >
                 </div>
-
                 <div class="featured-content">
                     <span class="featured-label">Featured Activity</span>
                     <i class="bi bi-trophy-fill featured-icon"></i>
-
                     <h3>Developing Talents Through Sports</h3>
-
                     <p>
                         Sports and games help students develop discipline,
                         teamwork, confidence and a healthy lifestyle.
@@ -789,16 +743,13 @@ $categories = array_unique(array_column($activities, 'category'));
                         develop individual talents.
                     </p>
                 </div>
-
             </div>
-
         </div>
     </section>
 
     <!-- ACTIVITIES DIRECTORY -->
     <section class="activities-directory" id="activities-list">
         <div class="container">
-
             <div class="section-heading">
                 <span class="eyebrow">Life at GS KIGEME-A</span>
                 <h2>Explore Our Activities</h2>
@@ -808,9 +759,7 @@ $categories = array_unique(array_column($activities, 'category'));
                 </p>
             </div>
 
-            <!-- SEARCH AND FILTER -->
             <div class="activity-tools">
-
                 <div class="activity-search">
                     <i class="bi bi-search"></i>
                     <input
@@ -822,67 +771,45 @@ $categories = array_unique(array_column($activities, 'category'));
                 </div>
 
                 <div class="activity-filters">
-                    <button class="activity-filter active" data-filter="all">
-                        All Activities
-                    </button>
-
+                    <button type="button" class="activity-filter active" data-filter="all">All Activities</button>
                     <?php foreach ($categories as $category): ?>
                         <button
+                            type="button"
                             class="activity-filter"
                             data-filter="<?= activityEscape($category) ?>"
-                        >
-                            <?= activityEscape($category) ?>
-                        </button>
+                        ><?= activityEscape($category) ?></button>
                     <?php endforeach; ?>
                 </div>
-
             </div>
 
-            <!-- ACTIVITY CARDS -->
             <div class="row g-4" id="activityGrid">
-
-                <?php foreach ($activities as $index => $activity): ?>
-
+                <?php foreach ($activities as $activity): ?>
                     <div
                         class="col-sm-6 col-lg-4 activity-item"
                         data-category="<?= activityEscape($activity['category']) ?>"
                         data-search="<?= activityEscape(strtolower($activity['title'] . ' ' . $activity['description'] . ' ' . $activity['category'])) ?>"
                     >
-
                         <article class="activity-card">
-
                             <div class="activity-card-image">
-
                                 <img
                                     src="<?= activityEscape($activity['image']) ?>"
                                     alt="<?= activityEscape($activity['title']) ?>"
                                     loading="lazy"
                                     onerror="this.style.display='none'"
                                 >
-
                                 <div class="activity-image-icon">
                                     <i class="bi <?= activityEscape($activity['icon']) ?>"></i>
                                 </div>
-
-                                <span class="activity-category">
-                                    <?= activityEscape($activity['category']) ?>
-                                </span>
-
+                                <span class="activity-category"><?= activityEscape($activity['category']) ?></span>
                             </div>
 
                             <div class="activity-card-body">
-
                                 <div class="activity-date">
                                     <i class="bi bi-calendar-event me-1"></i>
                                     <?= activityEscape($activity['date']) ?>
                                 </div>
-
                                 <h3><?= activityEscape($activity['title']) ?></h3>
-
-                                <p>
-                                    <?= activityEscape($activity['description']) ?>
-                                </p>
-
+                                <p><?= activityEscape($activity['description']) ?></p>
                                 <button
                                     type="button"
                                     class="activity-details-btn"
@@ -892,32 +819,25 @@ $categories = array_unique(array_column($activities, 'category'));
                                     data-category="<?= activityEscape($activity['category']) ?>"
                                     data-description="<?= activityEscape($activity['description']) ?>"
                                 >
-                                    Discover More
-                                    <i class="bi bi-arrow-right"></i>
+                                    Discover More <i class="bi bi-arrow-right"></i>
                                 </button>
-
                             </div>
                         </article>
-
                     </div>
-
                 <?php endforeach; ?>
-
             </div>
 
-            <div class="activity-empty" id="activityEmpty">
+            <div class="activity-empty" id="activityEmpty" role="status" aria-live="polite">
                 <i class="bi bi-search fs-1"></i>
                 <h4 class="mt-3">No activities found</h4>
                 <p>Try searching for another activity or category.</p>
             </div>
-
         </div>
     </section>
 
     <!-- BENEFITS -->
     <section class="benefits-section">
         <div class="container">
-
             <div class="section-heading">
                 <span class="eyebrow">Growing Together</span>
                 <h2>Why Activities Matter</h2>
@@ -928,40 +848,27 @@ $categories = array_unique(array_column($activities, 'category'));
             </div>
 
             <div class="row g-4">
-
                 <div class="col-md-4">
                     <div class="benefit-card">
                         <i class="bi bi-person-arms-up"></i>
                         <h4>Personal Development</h4>
-                        <p>
-                            Students gain confidence, discipline,
-                            independence and self-awareness.
-                        </p>
+                        <p>Students gain confidence, discipline, independence and self-awareness.</p>
                     </div>
                 </div>
-
                 <div class="col-md-4">
                     <div class="benefit-card">
                         <i class="bi bi-people-fill"></i>
                         <h4>Social Skills</h4>
-                        <p>
-                            Activities encourage friendship, teamwork,
-                            communication and mutual respect.
-                        </p>
+                        <p>Activities encourage friendship, teamwork, communication and mutual respect.</p>
                     </div>
                 </div>
-
                 <div class="col-md-4">
                     <div class="benefit-card">
                         <i class="bi bi-mortarboard-fill"></i>
                         <h4>Practical Learning</h4>
-                        <p>
-                            Students apply knowledge, explore new ideas
-                            and develop useful everyday skills.
-                        </p>
+                        <p>Students apply knowledge, explore new ideas and develop useful everyday skills.</p>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -969,68 +876,67 @@ $categories = array_unique(array_column($activities, 'category'));
     <!-- CALL TO ACTION -->
     <section class="activities-cta">
         <div class="container">
-
             <h2>Be Part of Our School Community</h2>
-
             <p>
                 At GS KIGEME-A, every learner has an opportunity
                 to participate, discover their potential and contribute
                 to a positive school environment.
             </p>
-
             <a href="contact.php">
-                Contact Our School
-                <i class="bi bi-arrow-right ms-2"></i>
+                Contact Our School <i class="bi bi-arrow-right ms-2"></i>
             </a>
-
         </div>
     </section>
-
 </main>
 
 <!-- ACTIVITY DETAILS MODAL -->
 <div class="modal fade activity-modal" id="activityModal" tabindex="-1" aria-hidden="true">
-
     <div class="modal-dialog modal-dialog-centered">
-
         <div class="modal-content">
-
             <div class="modal-header">
-                <h5 class="modal-title">
-                    <i class="bi bi-stars me-2"></i>
-                    Activity Details
-                </h5>
-
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal"
-                    aria-label="Close"
-                ></button>
+                <h5 class="modal-title"><i class="bi bi-stars me-2"></i>Activity Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-
             <div class="modal-body">
-
                 <h4 id="modalActivityTitle"></h4>
-
                 <p class="text-success fw-bold" id="modalActivityCategory"></p>
-
                 <hr>
-
                 <p id="modalActivityDescription"></p>
-
             </div>
-
         </div>
     </div>
 </div>
 
-<!-- BOOTSTRAP JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    /* Automatic hero slideshow */
+    const reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    document.querySelectorAll('.hero-slider').forEach(function (slider) {
+        const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+
+        if (slides.length <= 1 || reduceMotion) return;
+
+        let currentSlide = slides.findIndex(function (slide) {
+            return slide.classList.contains('active');
+        });
+
+        if (currentSlide < 0) {
+            currentSlide = 0;
+            slides[currentSlide].classList.add('active');
+        }
+
+        window.setInterval(function () {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+    });
+
+    /* Search and category filtering */
     const searchInput = document.getElementById('activitySearch');
     const filterButtons = document.querySelectorAll('.activity-filter');
     const activityItems = document.querySelectorAll('.activity-item');
@@ -1038,23 +944,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let currentCategory = 'all';
 
-    // Search and category filtering
     function filterActivities() {
-
         const searchValue = searchInput.value.toLowerCase().trim();
         let visibleCount = 0;
 
         activityItems.forEach(function (item) {
-
             const category = item.dataset.category;
             const searchData = item.dataset.search;
-
-            const matchesCategory =
-                currentCategory === 'all' ||
-                category === currentCategory;
-
-            const matchesSearch =
-                searchData.includes(searchValue);
+            const matchesCategory = currentCategory === 'all' || category === currentCategory;
+            const matchesSearch = searchData.includes(searchValue);
 
             if (matchesCategory && matchesSearch) {
                 item.style.display = '';
@@ -1062,52 +960,37 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 item.style.display = 'none';
             }
-
         });
 
-        emptyMessage.style.display =
-            visibleCount === 0 ? 'block' : 'none';
+        emptyMessage.style.display = visibleCount === 0 ? 'block' : 'none';
     }
 
     searchInput.addEventListener('input', filterActivities);
 
     filterButtons.forEach(function (button) {
-
         button.addEventListener('click', function () {
-
             filterButtons.forEach(function (btn) {
                 btn.classList.remove('active');
             });
 
             button.classList.add('active');
-
             currentCategory = button.dataset.filter;
-
             filterActivities();
-
         });
-
     });
 
-    // Activity details modal
+    /* Activity details modal */
     const activityModal = document.getElementById('activityModal');
 
     activityModal.addEventListener('show.bs.modal', function (event) {
-
         const button = event.relatedTarget;
+        if (!button) return;
 
-        document.getElementById('modalActivityTitle').textContent =
-            button.dataset.title;
-
-        document.getElementById('modalActivityCategory').textContent =
-            button.dataset.category;
-
-        document.getElementById('modalActivityDescription').textContent =
-            button.dataset.description;
-
+        document.getElementById('modalActivityTitle').textContent = button.dataset.title || '';
+        document.getElementById('modalActivityCategory').textContent = button.dataset.category || '';
+        document.getElementById('modalActivityDescription').textContent = button.dataset.description || '';
     });
-
 });
 </script>
 
-<?php include 'footer.php'; ?>
+<?php include __DIR__ . '/footer.php'; ?>
